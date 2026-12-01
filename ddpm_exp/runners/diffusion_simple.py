@@ -337,6 +337,10 @@ class Diffusion(object):
         total_n_samples = 50000
         n_rounds = (total_n_samples - img_id) // config.sampling.batch_size
 
+        #initialize timing and image counters
+        sampling_time = 0.0
+        images_generated = 0
+
         with torch.no_grad():
             for _ in tqdm.tqdm(
                 range(n_rounds), desc="Generating image samples for FID evaluation."
@@ -349,15 +353,38 @@ class Diffusion(object):
                     config.data.image_size,
                     device=self.device,
                 )
-
+                
+                #measure only the actual diffusion sampling operation.
+                if self.device.type == "cuda":
+                    torch.cuda.synchronize(self.device)
+    
+                start_time = time.perf_counter()
                 x = self.sample_image(x, model)
+    
+                if self.device.type == "cuda":
+                    torch.cuda.synchronize(self.device)
+    
+                sampling_time += time.perf_counter() - start_time
+    
                 x = inverse_data_transform(config, x)
-
+                
                 for i in range(n):
                     tvu.save_image(
                         x[i], os.path.join(self.args.image_folder, f"{img_id}.png")
                     )
                     img_id += 1
+                    images_generated += 1
+
+        images_per_second = (
+            images_generated / sampling_time if sampling_time > 0 else 0
+        )
+
+        print("\n=== Sampling Time Results ===")
+        print(f"Images generated: {images_generated}")
+        print(f"Total sampling time: {sampling_time:.3f} seconds")
+        print(f"Sampling throughput: {images_per_second:.3f} images/second")
+        print("=============================\n")
+                    
 
     def sample_sequence(self, model):
         config = self.config

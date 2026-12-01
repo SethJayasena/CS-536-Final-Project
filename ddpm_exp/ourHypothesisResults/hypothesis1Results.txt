@@ -1,0 +1,14 @@
+25 timesteps: 
+Total sampling time: 357.079 seconds
+Sampling throughput: 139.980 images/second
+FID:  7.450391339426858
+
+50 timesteps: 
+Total sampling time: 706.770 seconds
+Sampling throughput: 70.722 images/second
+FID:  5.962109188357772
+
+100 timesteps: 
+Total sampling time: 1423.790 seconds
+Sampling throughput: 35.106 images/second
+FID:  5.286275477499487
