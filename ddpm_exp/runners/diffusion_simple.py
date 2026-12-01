@@ -105,6 +105,7 @@ class Diffusion(object):
             states = torch.load(
                 ckpt,
                 map_location=self.config.device,
+                weights_only=False,
             )
             if isinstance(states[0], torch.nn.Module):
                 model = states[0]
@@ -283,6 +284,13 @@ class Diffusion(object):
                     torch.save(states, os.path.join(self.args.log_path, "ckpt.pth"))
                     
                 data_start = time.time()
+
+                # Stop exactly at the configured maximum training steps.
+                if step >= self.config.training.n_iters:
+                    break
+
+            if step >= self.config.training.n_iters:
+                break
 
             # Sampling for visualization
             model.eval()

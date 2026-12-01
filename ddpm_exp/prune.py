@@ -1,3 +1,4 @@
+from accelerate import Accelerator
 import argparse
 import traceback
 import shutil
@@ -175,7 +176,9 @@ def dict2namespace(config):
 def main():
     args, config = parse_args_and_config()
     
+    accelerator = Accelerator()
     runner = Diffusion(args, config)
+    runner.accelerator = accelerator
     if args.pruning_ratio > 0 and args.load_pruned_model is None:
         # Dataset 
         print(config)
@@ -234,7 +237,7 @@ def main():
         )
         
         if 'taylor' in args.pruner or 'fisher' in args.pruner or 'ours' in args.pruner:
-            x = iter(train_dataloader).next()
+            x = next(iter(train_dataloader))
             if isinstance(x, (list, tuple)):
                 x = x[0]
             x = x.to(runner.device)
@@ -289,6 +292,10 @@ def main():
             x = inverse_data_transform(config, x)
             grid = tvu.make_grid(x)
             tvu.save_image(grid, image_path+'-pruned.png')
+    if args.sample:
+        os.makedirs(args.image_folder, exist_ok=True)
+        runner.sample()
+
     return 0
 
 

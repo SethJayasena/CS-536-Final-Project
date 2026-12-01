@@ -126,6 +126,7 @@ class Diffusion(object):
             states = torch.load(
                 ckpt,
                 map_location='cpu',
+                weights_only=False,
             )
             if isinstance(states[0], torch.nn.Module):
                 model = states[0]
@@ -401,14 +402,15 @@ class Diffusion(object):
         img_id = len(glob.glob(f"{self.args.image_folder}/*"))
         print(f"starting from image {img_id}")
         total_n_samples = 50000
-        n_rounds = (total_n_samples - img_id) // config.sampling.batch_size
+        remaining = max(0, total_n_samples - img_id)
+        n_rounds = (remaining + config.sampling.batch_size - 1) // config.sampling.batch_size
         
         #os.makedirs(os.path.join(self.args.image_folder, '{}'.format(accelerator.process_index)), exist_ok=True)
         with torch.no_grad():
             for _ in tqdm.tqdm(
                 range(n_rounds), desc="Generating image samples for FID evaluation."
             ):
-                n = config.sampling.batch_size
+                n = min(config.sampling.batch_size, total_n_samples - img_id)
                 x = torch.randn(
                     n,
                     config.data.channels,

@@ -1,0 +1,16 @@
+Diff-Pruning CIFAR-10 Experiment
+
+Sampling: 50,000 images, DDIM, 100 steps
+Pruning method: ours (Taylor importance)
+Threshold: 0.05
+Configured pruning ratio: 30%
+Fine-tuning: 100,000 steps
+
+                    Baseline       Pruned
+Parameters          35,746,307     19,851,157
+MACs                6.0655 G       3.3928 G
+FID                 4.1476         5.3486
+
+Parameter reduction: 44.47%
+MAC reduction: 44.06%
+FID increase: 1.2009 (28.95%)

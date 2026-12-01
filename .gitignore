@@ -191,3 +191,15 @@ tags
 wandb
 
 __pycache__
+# Diff-Pruning reproduction artifacts
+generated_images/
+reproduction_results/
+reproduction_results.zip
+reproduction_results_backup.tar.gz
+*.npy
+*.pth
+*.zip
+*.tar
+*.tar.gz
+*.before_*
+*.backup

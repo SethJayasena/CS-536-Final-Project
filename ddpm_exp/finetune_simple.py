@@ -141,6 +141,8 @@ def parse_args_and_config():
     with open(os.path.join("configs", args.config), "r") as f:
         config = yaml.safe_load(f)
     new_config = dict2namespace(config)
+    # Match the official experiment checkpoint target.
+    new_config.training.n_iters = 100000
 
     #tb_path = os.path.join(args.exp, "tensorboard", args.doc)
 
@@ -263,6 +265,7 @@ def main():
 
     try:
         runner = Diffusion(args, config)
+        step_k = None  # Also defined when loading an already-pruned model.
         if args.pruning_ratio > 0 and args.load_pruned_model is None:
             # Dataset 
             print(config)
@@ -363,7 +366,7 @@ def main():
         
         if args.load_pruned_model is not None:
             print("Loading pruned model from {}".format(args.load_pruned_model))
-            model = torch.load(args.load_pruned_model, map_location='cpu')
+            model = torch.load(args.load_pruned_model, map_location='cpu', weights_only=False)
             runner.model = model
             
         print(step_k)

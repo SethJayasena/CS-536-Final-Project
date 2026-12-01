@@ -1,0 +1,2 @@
+dataset,samples,sampling_steps,pruning_method,threshold,configured_pruning_ratio,finetuning_steps,baseline_parameters,pruned_parameters,parameter_reduction_percent,baseline_macs_G,pruned_macs_G,mac_reduction_percent,baseline_fid,pruned_fid
+CIFAR-10,50000,100,ours,0.05,0.3,100000,35746307,19851157,44.47,6.0655,3.3928,44.06,4.1476435026,5.348564524
