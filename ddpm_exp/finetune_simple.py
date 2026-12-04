@@ -134,6 +134,14 @@ def parse_args_and_config():
     
     parser.add_argument("--sequence", action="store_true")
 
+    #make the image count configurable
+    parser.add_argument( 
+        "--num_samples",
+        type=int, 
+        default=50000, 
+        help="Number of images to generate for sampling benchmarks",
+    )
+
     args = parser.parse_args()
     args.log_path = os.path.join(args.exp, "logs", args.doc)
 

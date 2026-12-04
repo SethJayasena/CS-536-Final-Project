@@ -1,0 +1,39 @@
+0% pruning level:
+Total sampling time: 1730.529 seconds
+Sampling throughput: 28.884 images/second
+
+16% pruning level:
+Running: python -u finetune_simple.py --config cifar10.yml --timesteps 100 --eta 0 --ni --exp run/hypothesis2_16 --doc benchmark --skip_type quad --pruning_ratio 0 --sample --fid --image_folder samples --restore_from run/table4_016_finetuned_retry1/logs/post_training/ckpt_100000.pth --use_ema --thr 0.05 --pruner ours --seed 2333
+INFO - finetune_simple.py - 2026-12-03 19:10:21,734 - Using device: cuda
+INFO - finetune_simple.py - 2026-12-03 19:10:21,735 - Writing log file to run/hypothesis2_16/logs/benchmark
+INFO - finetune_simple.py - 2026-12-03 19:10:21,736 - Exp instance id = 19150
+INFO - finetune_simple.py - 2026-12-03 19:10:21,736 - Exp comment = 
+Loading checkpoint run/table4_016_finetuned_retry1/logs/post_training/ckpt_100000.pth
+Loading EMA
+None
+starting from image 0
+Generating image samples for FID evaluation.: 100%|██████████| 781/781 [28:21<00:00,  2.18s/it]
+
+=== Sampling Time Results ===
+Images generated: 49984
+Total sampling time: 1676.242 seconds
+Sampling throughput: 29.819 images/second
+=============================
+
+
+Running: python -u finetune_simple.py --config cifar10.yml --timesteps 100 --eta 0 --ni --exp run/hypothesis2_44 --doc benchmark --skip_type quad --pruning_ratio 0 --sample --fid --image_folder samples --restore_from run/finetune_simple_v2/cifar10_ours_T=0.05.pth/logs/post_training/ckpt_100000.pth --use_ema --thr 0.05 --pruner ours --seed 2333
+INFO - finetune_simple.py - 2026-12-03 19:38:48,259 - Using device: cuda
+INFO - finetune_simple.py - 2026-12-03 19:38:48,261 - Writing log file to run/hypothesis2_44/logs/benchmark
+INFO - finetune_simple.py - 2026-12-03 19:38:48,261 - Exp instance id = 19326
+INFO - finetune_simple.py - 2026-12-03 19:38:48,261 - Exp comment = 
+Loading checkpoint run/finetune_simple_v2/cifar10_ours_T=0.05.pth/logs/post_training/ckpt_100000.pth
+Loading EMA
+None
+starting from image 0
+Generating image samples for FID evaluation.: 100%|██████████| 781/781 [23:58<00:00,  1.84s/it]
+
+=== Sampling Time Results ===
+Images generated: 49984
+Total sampling time: 1413.962 seconds
+Sampling throughput: 35.350 images/second
+=============================

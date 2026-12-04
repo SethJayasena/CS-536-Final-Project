@@ -334,8 +334,11 @@ class Diffusion(object):
         config = self.config
         img_id = len(glob.glob(f"{self.args.image_folder}/*"))
         print(f"starting from image {img_id}")
-        total_n_samples = 50000
+
+        #make the image count configurable so that we can use 10,000 samples instead of 50,000 samples, for example
+        total_n_samples = getattr(self.args, "num_samples", 50000)
         n_rounds = (total_n_samples - img_id) // config.sampling.batch_size
+        
 
         #initialize timing and image counters
         sampling_time = 0.0
