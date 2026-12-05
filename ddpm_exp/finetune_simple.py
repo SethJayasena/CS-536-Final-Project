@@ -142,6 +142,14 @@ def parse_args_and_config():
         help="Number of images to generate for sampling benchmarks",
     )
 
+    #make batch size configurable 
+    parser.add_argument(
+        "--batch_size",
+        type=int,
+        default=None,
+        help="Inference batch size for sampling",
+    )
+
     args = parser.parse_args()
     args.log_path = os.path.join(args.exp, "logs", args.doc)
 
@@ -149,6 +157,10 @@ def parse_args_and_config():
     with open(os.path.join("configs", args.config), "r") as f:
         config = yaml.safe_load(f)
     new_config = dict2namespace(config)
+
+    if args.batch_size is not None:
+        new_config.sampling.batch_size = args.batch_size
+    
     # Match the official experiment checkpoint target.
     new_config.training.n_iters = 100000
 

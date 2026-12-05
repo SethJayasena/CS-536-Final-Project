@@ -1,0 +1,19 @@
+Batch size 16:
+Total sampling time: 788.358 seconds
+Sampling throughput: 12.664 images/second
+
+Batch size 32:
+Total sampling time: 457.092 seconds
+Sampling throughput: 21.842 images/second
+
+Batch size 64:
+Total sampling time: 336.996 seconds
+Sampling throughput: 29.626 images/second
+
+Batch size 128:
+Total sampling time: 336.630 seconds
+Sampling throughput: 29.659 images/second
+
+Batch size 256:
+Total sampling time: 360.433 seconds
+Sampling throughput: 27.700 images/second
